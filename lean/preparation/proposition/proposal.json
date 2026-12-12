@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The graph $G$ is finite, undirected and simple. Every pair of vertices is joined by a path in $G$.",
+      "id": "finite-simple-connected-input",
+      "lean_fragment": "  ∀ (n : ℕ) (G : SimpleGraph (Fin (n + 1))) [DecidableRel G.Adj],\n    G.Connected →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The diameter is the maximum, over all vertex pairs, of the length of a shortest path in $G$. The inequality $\\operatorname{diam}(G)\\ge 3$ means that there are distinct, nonadjacent vertices with no common neighbor.",
+      "id": "diameter-threshold",
+      "lean_fragment": "    (∃ u v : Fin (n + 1), u ≠ v ∧ ¬ G.Adj u v ∧\n      (∀ w : Fin (n + 1), ¬ (G.Adj u w ∧ G.Adj w v))) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Choose one vertex $r$ and, for each sign assignment $\\sigma\\colon V(G)\\to\\{-1,1\\}$, give an edge $uv$ of $\\overline{G}$ weight $\\sigma(u)\\sigma(v)$. Form the weighted Laplacian, with incident weight sums on the diagonal and negatives of edge weights off the diagonal, using zero for a missing edge. Let $M_{\\sigma,r}$ be the matrix obtained by deleting the row and column of $r$.",
+      "id": "signed-laplacian-minor",
+      "lean_fragment": "    let sign (bit : Bool) : ℤ := if bit then 1 else -1\n    let weight (signs : Fin (n + 1) → Bool) (u v : Fin (n + 1)) : ℤ :=\n      if u ≠ v ∧ ¬ G.Adj u v then sign (signs u) * sign (signs v) else 0\n    let laplacianMinor (signs : Fin (n + 1) → Bool) : Matrix (Fin n) (Fin n) ℤ :=\n      fun i j =>\n        if i = j then Finset.univ.sum (fun v => weight signs i.succ v)\n        else -(weight signs i.succ j.succ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $\\overline{G}$ has an odd spanning tree if and only if\n$$\n\\sum_{\\sigma\\colon V(G)\\to\\{-1,1\\}}\n  \\left(\\prod_{v\\in V(G)}\\sigma(v)\\right)\\det M_{\\sigma,r}>0.\n$$\nThe Lean target labels the vertices and takes the first vertex as $r$.",
+      "id": "odd-spanning-tree-criterion",
+      "lean_fragment": "    (∃ T : SimpleGraph (Fin (n + 1)), T ≤ Gᶜ ∧ T.IsTree ∧\n      (∀ v : Fin (n + 1), Odd (Nat.card (T.neighborSet v)))) ↔\n      0 < Finset.univ.sum (fun signs : Fin (n + 1) → Bool =>\n        (Finset.univ.prod (fun v => sign (signs v))) * Matrix.det (laplacianMinor signs))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4c8e35f133cdab9b287128a472d77ccc8f51fae1",
+  "reading": {
+    "en": {
+      "contribution": "The frozen statement asks for a necessary and sufficient test computed from adjacency. It assigns signs to the vertices, forms a weighted Laplacian minor of the complement for each assignment, and tests whether the resulting signed sum of determinants is strictly positive.",
+      "credit": "Jingyu Zheng and Baoyindureng Wu posed the problem in the first item of the concluding remarks in their March 2025 preprint. Their Corollary Three dot Two and Theorems Four dot Two and Four dot Three give partial classifications. The determinant test is the criterion chosen for this Lean4Human formalization.",
+      "motivation": "Zheng and Wu ask when the complement of a graph of diameter at least three has a spanning tree whose vertices all have odd degree. The paper gives such a tree for the complement of every connected graph of even order and diameter at least four. The remaining even order case is diameter exactly three.",
+      "statement": "Characterize when the complement $\\overline{G}$ of a finite simple graph $G$ with $\\operatorname{diam}(G)\\ge 3$ has an odd spanning tree. Here the complement has vertex set $V(G)$ and joins exactly the pairs of distinct vertices that are nonadjacent in $G$. An odd spanning tree has odd degree at every vertex.\n\nGive a necessary and sufficient criterion in terms of the input graph. The Lean target asks for both directions of the following adjacency-based criterion. Choose one vertex $r$ and, for each sign assignment $\\sigma\\colon V(G)\\to\\{-1,1\\}$, give an edge $uv$ of $\\overline{G}$ weight $\\sigma(u)\\sigma(v)$. Form the weighted Laplacian, with incident weight sums on the diagonal and negatives of edge weights off the diagonal, using zero for a missing edge. Let $M_{\\sigma,r}$ be the matrix obtained by deleting the row and column of $r$. Prove that $\\overline{G}$ has an odd spanning tree if and only if\n$$\n\\sum_{\\sigma\\colon V(G)\\to\\{-1,1\\}}\n  \\left(\\prod_{v\\in V(G)}\\sigma(v)\\right)\\det M_{\\sigma,r}>0.\n$$\nThe Lean target labels the vertices and takes the first vertex as $r$.",
+      "title": "Odd spanning trees in complements of graphs of diameter at least three"
+    },
+    "zh": {
+      "contribution": "冻结命题要求证明由邻接关系决定的充要判据。对每种顶点符号赋值构造补图的加权拉普拉斯矩阵，删去首顶点对应的行和列，再检验带符号的行列式总和是否严格为正。",
+      "credit": "Jingyu Zheng 和 Baoyindureng Wu 在二零二五年三月预印本的结语第一项提出原问。该文推论三点二及定理四点二和四点三覆盖部分情形。行列式判据是本次 Lean4Human 形式化选定的具体判据。",
+      "motivation": "郑与吴询问直径至少为三的图的补图何时有奇生成树，也就是每个顶点度数均为奇数的生成树。原论文已处理直径至少为四的偶数阶情形，留下直径恰为三的偶数阶图需要判定。",
+      "statement": "对满足 $\\operatorname{diam}(G)\\ge 3$ 的有限简单图 $G$，刻画其补图 $\\overline{G}$ 何时有奇生成树。补图的顶点集为 $V(G)$，其边恰为在 $G$ 中不相邻的不同顶点对。奇生成树是每个顶点的度数均为奇数的生成树。\n\n请给出由输入图决定的充要判据。Lean 目标要求证明下述邻接判据的两个方向。选取一个顶点 $r$。对每个符号赋值 $\\sigma\\colon V(G)\\to\\{-1,1\\}$，把 $\\overline{G}$ 中的边 $uv$ 的权设为 $\\sigma(u)\\sigma(v)$。构造加权拉普拉斯矩阵，对角元为关联边的权重之和，非对角元为相应边权的负值，无边时取零。删去顶点 $r$ 对应的行和列，所得矩阵记为 $M_{\\sigma,r}$。证明 $\\overline{G}$ 有奇生成树当且仅当\n$$\n\\sum_{\\sigma\\colon V(G)\\to\\{-1,1\\}}\n  \\left(\\prod_{v\\in V(G)}\\sigma(v)\\right)\\det M_{\\sigma,r}>0.\n$$\nLean 目标给各顶点编号并把第一个顶点取为 $r$。",
+      "title": "直径至少为三的图的补图何时有奇生成树"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-020925-6A25-OddSpanningTreesInComplementsAtDiameterAtLeastThree",
+  "review_scope": {
+    "boundary_cases": "The diameter witness and connectivity force at least four vertices. Odd order is admissible and yields no odd spanning tree by the degree sum parity. Diameter three and graphs with triangles remain within the characterization.",
+    "correspondence": {
+      "conclusion": "The target asks to prove both implications between existence of an odd spanning tree of the complement and strict positivity of the signed sum of integer Laplacian minor determinants.",
+      "correspondence": "Boolean assignments enumerate both signs at every vertex. The minor retains the full incident weight sum on each diagonal entry and removes only the row and column of the first vertex. The vertex sign product and strict positivity agree with the two manuscript renderings.",
+      "definitions": "Section One uses finite simple graphs, defines degree by the number of neighbors, defines an odd spanning tree by odd degree at every vertex, and takes the complement on the full original vertex set.",
+      "hypotheses": "The original graph is connected under the finite shortest path definition of diameter. Two distinct vertices with neither an edge nor a common neighbor express the diameter bound. Both orders and graphs with triangles are admitted.",
+      "reviewer": "site-review-5MgIa7IZEE96U7Ha5X9Tnl_pU78cAD3RpWZHPbiygno",
+      "scope": "The target takes every graph in item One, including those of diameter exactly three. The determinant criterion is the registration’s answer format. The connected claw-free and line graph questions in item Two have their own statements.",
+      "source_statement": "Section Five, item One, on printed and PDF page seventeen of the first arXiv version asks for a characterization of odd spanning tree existence in the complement of a graph whose original diameter is at least three."
+    },
+    "dependencies": "The frozen Lean statement imports Mathlib only. The mathematical correspondence uses the weighted matrix tree expansion and the elementary cancellation of odd powers in the sum over both signs.",
+    "domains": "The positive finite vertex order can be written as a successor and represented by a finite set of natural labels. Decidability of adjacency is available for every such finite graph. Laplacian entries, determinants, and the final sum are integers.",
+    "nonvacuity": "The path with four vertices meets the diameter hypothesis and its complement is also a path with four vertices, which has no odd spanning tree. The cycle with six vertices also meets the hypothesis and its complement has an odd double star.",
+    "preparer": "site-publication-4c8e35f133cdab9b287128a472d77ccc8f51fae1",
+    "reviewer": "site-review-5MgIa7IZEE96U7Ha5X9Tnl_pU78cAD3RpWZHPbiygno",
+    "source_sha256": "c19aee1730450724e14a84e76c3779c0d793adfe3e239a078326d8d6adffeb31",
+    "target_digest": "758836c07c144b1cb3b21174984dffc4a96b4f3114ba2bc724ff4b55d7fbfb0f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jingyu Zheng",
+      "Baoyindureng Wu"
+    ],
+    "locator": "Section Five, item One, on printed page seventeen of the first arXiv version.",
+    "path": "README.md",
+    "prior_credit": "Zheng and Wu posed the question. Their Corollary Three dot Two proves the even order case when the connected input graph has diameter at least four. Their Theorems Four dot Two and Four dot Three classify the triangle-free input graphs in their respective parity cases.",
+    "revision": "4c8e35f133cdab9b287128a472d77ccc8f51fae1",
+    "sha256": "c19aee1730450724e14a84e76c3779c0d793adfe3e239a078326d8d6adffeb31"
+  },
+  "source_digest": "c19aee1730450724e14a84e76c3779c0d793adfe3e239a078326d8d6adffeb31",
+  "sources": {
+    "README.md": {
+      "sha256": "c19aee1730450724e14a84e76c3779c0d793adfe3e239a078326d8d6adffeb31"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin (n + 1))) [DecidableRel G.Adj],\n    G.Connected →\n    (∃ u v : Fin (n + 1), u ≠ v ∧ ¬ G.Adj u v ∧\n      (∀ w : Fin (n + 1), ¬ (G.Adj u w ∧ G.Adj w v))) →\n    let sign (bit : Bool) : ℤ := if bit then 1 else -1\n    let weight (signs : Fin (n + 1) → Bool) (u v : Fin (n + 1)) : ℤ :=\n      if u ≠ v ∧ ¬ G.Adj u v then sign (signs u) * sign (signs v) else 0\n    let laplacianMinor (signs : Fin (n + 1) → Bool) : Matrix (Fin n) (Fin n) ℤ :=\n      fun i j =>\n        if i = j then Finset.univ.sum (fun v => weight signs i.succ v)\n        else -(weight signs i.succ j.succ)\n    (∃ T : SimpleGraph (Fin (n + 1)), T ≤ Gᶜ ∧ T.IsTree ∧\n      (∀ v : Fin (n + 1), Odd (Nat.card (T.neighborSet v)))) ↔\n      0 < Finset.univ.sum (fun signs : Fin (n + 1) → Bool =>\n        (Finset.univ.prod (fun v => sign (signs v))) * Matrix.det (laplacianMinor signs))\n",
+    "state": "preparing",
+    "target_digest": "758836c07c144b1cb3b21174984dffc4a96b4f3114ba2bc724ff4b55d7fbfb0f"
+  },
+  "target_id": "proposition"
+}

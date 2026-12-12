@@ -24,6 +24,30 @@
           "value": "这一判据覆盖所给直径范围内的所有有限简单图，尤其判定了直径恰为三时补图是否存在奇生成树。"
         }
       },
+      "review": {
+        "boundary_cases": "The diameter witness and connectivity force at least four vertices. Odd order is admissible and yields no odd spanning tree by the degree sum parity. Diameter three and graphs with triangles remain within the characterization.",
+        "correspondence": {
+          "conclusion": "The target asks to prove both implications between existence of an odd spanning tree of the complement and strict positivity of the signed sum of integer Laplacian minor determinants.",
+          "correspondence": "Boolean assignments enumerate both signs at every vertex. The minor retains the full incident weight sum on each diagonal entry and removes only the row and column of the first vertex. The vertex sign product and strict positivity agree with the two manuscript renderings.",
+          "definitions": "Section One uses finite simple graphs, defines degree by the number of neighbors, defines an odd spanning tree by odd degree at every vertex, and takes the complement on the full original vertex set.",
+          "hypotheses": "The original graph is connected under the finite shortest path definition of diameter. Two distinct vertices with neither an edge nor a common neighbor express the diameter bound. Both orders and graphs with triangles are admitted.",
+          "reviewer": "site-review-5MgIa7IZEE96U7Ha5X9Tnl_pU78cAD3RpWZHPbiygno",
+          "scope": "The target takes every graph in item One, including those of diameter exactly three. The determinant criterion is the registration’s answer format. The connected claw-free and line graph questions in item Two have their own statements.",
+          "source_statement": "Section Five, item One, on printed and PDF page seventeen of the first arXiv version asks for a characterization of odd spanning tree existence in the complement of a graph whose original diameter is at least three."
+        },
+        "dependencies": "The frozen Lean statement imports Mathlib only. The mathematical correspondence uses the weighted matrix tree expansion and the elementary cancellation of odd powers in the sum over both signs.",
+        "domains": "The positive finite vertex order can be written as a successor and represented by a finite set of natural labels. Decidability of adjacency is available for every such finite graph. Laplacian entries, determinants, and the final sum are integers.",
+        "evidence": {
+          "audit_sha256": "9df8c7eefb99f1a2dae56db44c08905b49b9fa7559f56440d8c0b241707e9433",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c19eb5fcbed3dc881613fc9f2faa8d5840d8f0cf7cde35628366ae66efe993ef"
+        },
+        "nonvacuity": "The path with four vertices meets the diameter hypothesis and its complement is also a path with four vertices, which has no odd spanning tree. The cycle with six vertices also meets the hypothesis and its complement has an odd double star.",
+        "preparer": "site-publication-4c8e35f133cdab9b287128a472d77ccc8f51fae1",
+        "reviewer": "site-review-5MgIa7IZEE96U7Ha5X9Tnl_pU78cAD3RpWZHPbiygno",
+        "source_sha256": "c19aee1730450724e14a84e76c3779c0d793adfe3e239a078326d8d6adffeb31",
+        "target_digest": "758836c07c144b1cb3b21174984dffc4a96b4f3114ba2bc724ff4b55d7fbfb0f"
+      },
       "source": {
         "authors": [
           "Jingyu Zheng",
@@ -35,7 +59,7 @@
         "revision": "4c8e35f133cdab9b287128a472d77ccc8f51fae1",
         "sha256": "c19aee1730450724e14a84e76c3779c0d793adfe3e239a078326d8d6adffeb31"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "758836c07c144b1cb3b21174984dffc4a96b4f3114ba2bc724ff4b55d7fbfb0f"
     }
   }

@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Orders below four are excluded by the later diameter witness. Both parities at admissible orders and graphs containing triangles stay in scope.",
+      "clause": "finite-simple-connected-input",
+      "conclusion": "The graph on which connectivity is imposed is the same graph whose complement is used in the odd spanning tree conclusion.",
+      "definitions": "SimpleGraph supplies symmetric, loopless adjacency. Connected requires a path between any pair of vertices.",
+      "dependencies": "Mathlib provides the finite vertex labels, simple graphs and connectivity. Choosing decidable adjacency for a finite graph adds no mathematical restriction.",
+      "hypotheses": "The paper defines diameter as the maximum of shortest path lengths of all vertex pairs, so finite distances between all pairs yield the stated connectivity condition.",
+      "nonvacuity": "The four-vertex path is connected and has diameter three, giving an input to both of the quantified graph hypotheses.",
+      "quantifiers": "Every positive finite order appears as a successor, and the graph ranges over every simple graph on the labelled vertices.",
+      "scope_and_credit": "The finite simple graph and distance conventions come from Zheng and Wu, first arXiv version, Section One, printed pages one and two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A pair at distance exactly three already suffices. A connected graph of diameter at most two admits no such pair.",
+      "clause": "diameter-threshold",
+      "conclusion": "The witness characterizes diameter at least three in the original graph and is the second hypothesis of the equivalence.",
+      "definitions": "Distance is shortest path length. A distinct pair with no edge and no common neighbor has no path with one or two edges.",
+      "dependencies": "This translation uses only the finite maximum of pairwise distances and absence of paths of lengths zero, one and two.",
+      "hypotheses": "Connectivity supplies a shortest path for the pair. Conversely a pair at distance at least three must be distinct, nonadjacent and without a common neighbor.",
+      "nonvacuity": "The endpoints of the four-vertex path witness the bound at equality. The endpoints of the five-vertex path witness a distance greater than three.",
+      "quantifiers": "The endpoint pair is existentially quantified. The prohibition on a common neighbor holds for every vertex of the input graph.",
+      "scope_and_credit": "The diameter bound comes from Zheng and Wu, Section Five, item One. The vector overbar in that sentence marks the graph that is to contain the tree.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal retains weights of edges to the deleted vertex. The integer entries retain negative edge weights and zero for missing edges.",
+      "clause": "signed-laplacian-minor",
+      "conclusion": "The diagonal sums run over every original vertex and the off-diagonal entries are negated edge weights. Successor indices omit the first row and column.",
+      "definitions": "A complement edge joins distinct nonadjacent vertices, with weight equal to the product of their signs. Missing edges and loops contribute zero.",
+      "dependencies": "The target uses Mathlib matrices and integer arithmetic. Reindexing vertices amounts to coordinated relabelling of the weights and matrix indices.",
+      "hypotheses": "The signed matrix construction is defined for every input graph satisfying the finite graph and diameter hypotheses, for both orders and all adjacencies.",
+      "nonvacuity": "The diameter condition forces a vertex set with at least four elements, so the designated root exists and the minor has at least three rows.",
+      "quantifiers": "Every function on the full vertex set with Boolean values yields one sign assignment. The deleted vertex is fixed by the labelling.",
+      "scope_and_credit": "The complement is defined by Zheng and Wu in Section One. The sign assignments and weighted minor are the formalization’s adjacency construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Odd input order makes existence impossible by handshaking and the signed sum vanishes. The determinant expansion also gives zero when the complement has no spanning tree.",
+      "clause": "odd-spanning-tree-criterion",
+      "conclusion": "The integer sum is strictly positive exactly when the odd spanning tree count is positive. Both directions are present in the Lean equivalence.",
+      "definitions": "A tree on the original labels that is a subgraph of the complement is spanning there. Its degree at each vertex is the cardinality of its neighbor set.",
+      "dependencies": "The weighted matrix tree expansion assigns one edge-weight product per spanning tree. Including the vertex sign product makes summation over a vertex sign cancel exactly when its tree degree is even.",
+      "hypotheses": "The equivalence is evaluated with the original graph connected and of diameter at least three. Both sides use the same complement.",
+      "nonvacuity": "The complement of the four-vertex path has no odd spanning tree. In the complement of the six-cycle, two opposite cycle vertices can serve as the centers of an odd double star.",
+      "quantifiers": "The left side asks for one tree on the full vertex set with odd degree at every vertex. The right side sums over every sign assignment and multiplies the signs of all vertices in each summand.",
+      "scope_and_credit": "Zheng and Wu request the full classification in Section Five, item One. The signed determinant test is the chosen formulation of that obligation, and the line graph theorem concerns item Two.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c19eb5fcbed3dc881613fc9f2faa8d5840d8f0cf7cde35628366ae66efe993ef",
+  "repository": "lean4human/L4H-20261212-020925-6A25-OddSpanningTreesInComplementsAtDiameterAtLeastThree",
+  "reviewer_operation": "site-review-5MgIa7IZEE96U7Ha5X9Tnl_pU78cAD3RpWZHPbiygno",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original question ranges over finite simple input graphs and uses the input graph’s finite shortest path diameter. The frozen text and target preserve the full diameter range, use the complement on all input vertices, and ask about a spanning tree with every degree odd. The right side is an explicit adjacency computation. In the weighted matrix tree expansion, summation over both signs at each vertex selects precisely the spanning trees with odd degrees everywhere. The retained trees each contribute the same positive power of two. This connects the stated strict inequality with existence and accounts for both implications at every eligible order. The original question and the formalization’s chosen criterion have explicit attribution in the reading.",
+  "source_digest": "c19aee1730450724e14a84e76c3779c0d793adfe3e239a078326d8d6adffeb31",
+  "target_id": "proposition"
+}
