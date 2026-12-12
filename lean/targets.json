@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-020925-6A25-OddSpanningTreesInComplementsAtDiameterAtLeastThree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Characterize when the complement $\\overline{G}$ of a finite simple graph $G$ with $\\operatorname{diam}(G)\\ge 3$ has an odd spanning tree. Here the complement has vertex set $V(G)$ and joins exactly the pairs of distinct vertices that are nonadjacent in $G$. An odd spanning tree has odd degree at every vertex.\n\nGive a necessary and sufficient criterion in terms of the input graph. The Lean target asks for both directions of the following adjacency-based criterion. Choose one vertex $r$ and, for each sign assignment $\\sigma\\colon V(G)\\to\\{-1,1\\}$, give an edge $uv$ of $\\overline{G}$ weight $\\sigma(u)\\sigma(v)$. Form the weighted Laplacian, with incident weight sums on the diagonal and negatives of edge weights off the diagonal, using zero for a missing edge. Let $M_{\\sigma,r}$ be the matrix obtained by deleting the row and column of $r$. Prove that $\\overline{G}$ has an odd spanning tree if and only if\n$$\n\\sum_{\\sigma\\colon V(G)\\to\\{-1,1\\}}\n  \\left(\\prod_{v\\in V(G)}\\sigma(v)\\right)\\det M_{\\sigma,r}>0.\n$$\nThe Lean target labels the vertices and takes the first vertex as $r$.",
+          "title": "Odd spanning trees in complements of graphs of diameter at least three",
+          "value": "A criterion for the complements of all finite simple graphs in the stated diameter range accounts for the full range of the question, including graphs of diameter three."
+        },
+        "zh": {
+          "statement": "对满足 $\\operatorname{diam}(G)\\ge 3$ 的有限简单图 $G$，刻画其补图 $\\overline{G}$ 何时有奇生成树。补图的顶点集为 $V(G)$，其边恰为在 $G$ 中不相邻的不同顶点对。奇生成树是每个顶点的度数均为奇数的生成树。\n\n请给出由输入图决定的充要判据。Lean 目标要求证明下述邻接判据的两个方向。选取一个顶点 $r$。对每个符号赋值 $\\sigma\\colon V(G)\\to\\{-1,1\\}$，把 $\\overline{G}$ 中的边 $uv$ 的权设为 $\\sigma(u)\\sigma(v)$。构造加权拉普拉斯矩阵，对角元为关联边的权重之和，非对角元为相应边权的负值，无边时取零。删去顶点 $r$ 对应的行和列，所得矩阵记为 $M_{\\sigma,r}$。证明 $\\overline{G}$ 有奇生成树当且仅当\n$$\n\\sum_{\\sigma\\colon V(G)\\to\\{-1,1\\}}\n  \\left(\\prod_{v\\in V(G)}\\sigma(v)\\right)\\det M_{\\sigma,r}>0.\n$$\nLean 目标给各顶点编号并把第一个顶点取为 $r$。",
+          "title": "直径至少为三的图的补图何时有奇生成树",
+          "value": "这一判据覆盖所给直径范围内的所有有限简单图，尤其判定了直径恰为三时补图是否存在奇生成树。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jingyu Zheng",
+          "Baoyindureng Wu"
+        ],
+        "locator": "Section Five, item One, on printed page seventeen of the first arXiv version.",
+        "path": "README.md",
+        "prior_credit": "Zheng and Wu posed the question. Their Corollary Three dot Two proves the even order case when the connected input graph has diameter at least four. Their Theorems Four dot Two and Four dot Three classify the triangle-free input graphs in their respective parity cases.",
+        "revision": "4c8e35f133cdab9b287128a472d77ccc8f51fae1",
+        "sha256": "c19aee1730450724e14a84e76c3779c0d793adfe3e239a078326d8d6adffeb31"
+      },
+      "state": "preparing",
+      "target_digest": "758836c07c144b1cb3b21174984dffc4a96b4f3114ba2bc724ff4b55d7fbfb0f"
+    }
+  }
 }
